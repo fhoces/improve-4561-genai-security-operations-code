@@ -1,0 +1,121 @@
+FROZEN NOTE, study 4561, "Generative AI and Security Operations Center Productivity: Evidence from Live Operations"
+(J. Bono, J. Grana and A. Xu, Microsoft Corporation, arXiv 2411.03116 version 2, 13 November 2024).
+Written Tue Dec 29 05:31:39 PST 2026 (clock from `date`), before any code of this build was written or run.
+
+WHAT THIS BUILD IS
+Route 3. The records are internal Microsoft Defender XDR metadata and Copilot usage data; no code or data of the authors
+exist (search/SEARCH.md, 6 requests on 29 December 2026, nothing new). Code of ours, written from the paper, from the
+records the paper describes (one file of organisations, one file of incidents) through the propensity score matching,
+the exclusions and the regression to the main number. It runs here only on made-up files. Made-up data never give a
+number of the paper, and no number of the paper is compared with a result of the made-up data. Level sought: 4, mark
+"our code, never run on the authors' data".
+
+GATE
+The step that makes the number is described: equation (1), section 2.1 (log of time to resolve on treatment, months
+after adoption and their interactions, weekly fixed effects, industry, country, Box 1 metadata), and the conversion
+1 - e^beta (section 2.1, appendix A). What is missing are inputs and settings of stated steps: the two matching
+variables "organization segment" and "strategic category" are only named; the value of the "incident minimum time"
+(named only in Table 3) is not given. Precedents 1892 and 3485 (build at 4), not 64 and 4640.
+
+MAIN NUMBER AND ITS PLACE
+Table 2, third row (labelled 1 - e^beta1 by a typo; the text and Figure 2 make it month three): 1 - e^beta3 = .3013,
+S.E. (clustered) .1806, p = .0487. Abstract and section 3: "30.13% reduction in ... mean time to resolution".
+Side numbers of the same table: month 1 -.0301 (.1295, p .8191); month 2 .1293 (.1427, p .3956).
+Sample (section 2.1): 89 adopters, 88 non-adopters, 95,522 incidents, 52,698 treated and 42,824 control.
+Match rule for a future run on the authors' data (not used here): within 4 percent in levels and the same direction;
+AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round
+to the printed digits. Both conditions hold together.
+
+WHAT I HAD SEEN BEFORE FREEZING
+The whole paper, the wiki page of the study (short reading included). Arithmetic on the printed Table 2 only (no code
+of this build): beta3 = ln(1 - .3013) = -.3585, t = .3585/.1806 = 1.985; two-sided p from a normal .0471, from t with
+176 degrees of freedom .0487 (printed .0487), from t with 88 degrees of freedom .0502. Month 1 the same: t(176) gives
+.8191 (printed .8191). So the printed S.E. is on the beta scale, and the p value fits clusters by organisation
+(89 + 88 = 177 organisations, t with G - 1 = 176 degrees of freedom). Month 2: .1293 with S.E. .1427 gives p .333, not the
+printed .3956; Figure 2's 11.45% gives .3953. The month 2 value of Table 2 is likely a typo (side note, not a target).
+
+INPUTS (none obtained; private to Microsoft)
+1. orgs file, one row per organisation: org_id, org_segment, strategic_category, industry, country, seats for each of
+   the 9 security products of Box 1, copilot_first_use (timestamp, blank for non-adopters), copilot_executions
+   (count over the data window, blank or 0 for non-adopters).
+2. incidents file, one row per incident: incident_id, org_id, opened_by_analyst (timestamp), resolved (timestamp, blank
+   when unresolved), high_severity (0/1), n_alerts, one 0/1 column per product of Box 1 (product that triggered alerts).
+Column names are read through a mapping in code/settings.json. Data window: the 180 days from 3 March 2024 00:00 to
+30 August 2024 00:00 (UTC, end exclusive): March 3 plus 180 days is August 30.
+
+CHOICES THE PAPER LEAVES OPEN (switch in code/settings.json = option chosen; place in the paper; why)
+ 1 adopter = organisation with copilot_executions > 0 in the window (p. 4, "consumed Copilot resources").
+ 2 adoption time T = copilot_first_use, the first consumption (p. 4).
+ 3 ps_named_vars_entry = "categorical": org_segment and strategic_category enter the logit as one dummy per level
+   (first level dropped). Other options: "drop" (left out), "numeric" (codes read as numbers). Section 2.1 names them
+   only; dummies are the usual entry for a named category.
+ 4 ps_seats_form = "level": seats per product as numbers (p. 4 "number of licenses"; no transformation stated).
+   Option "log1p". A blank seat count = 0 (product not licensed): ps_seats_blank_as_zero = true.
+ 5 ps_model: logit by maximum likelihood, no penalty (section 2.1 "binary logistic regression"), on industry and
+   country dummies, the two named variables and the 9 seat counts. ps_ridge = 0 (option: a small L2 penalty if the
+   real data separate).
+ 6 ps_sample = "all_adopters": the logit and the matching use every adopter and every non-adopter, before the filters
+   on the treatment group (paper order: "First ... propensity score matching ... In the second step ... We also limit
+   our treatment group"). Option "filtered_adopters". Matched controls of adopters dropped by the filters drop too.
+ 7 match: one nearest neighbour on the estimated probability (not its logit), with replacement (p. 4: "two adopters
+   matched to the same non-adopter"), no caliper, ties to the lowest org_id. Switches match_replacement = true,
+   match_caliper = null, match_scale = "probability".
+ 8 TTR = resolved - opened_by_analyst, in minutes (p. 3). Unresolved incidents (blank resolved) are dropped.
+ 9 ttr_max_minutes = 720, kept when TTR <= 720 ("resolved within 12 hours", p. 4).
+10 ttr_min_minutes = 1, kept when TTR >= 1 minute. Table 3 shows a "minimum incident time" exists in the main model
+   ("Remove incident minimum time" moves the estimate to 22.60%), but its value is never stated. 1 minute is the
+   smallest round value in the paper's unit (appendix A reports MTTR in minutes); it also keeps log(TTR) defined. This
+   choice can decide the number on the real data; it is the least supported choice of the build.
+11 usage threshold: adopters with copilot_executions >= 200 over the window (p. 4 "at least 200").
+12 min_obs = 15: an adopter needs >= 15 incidents in the before period and >= 15 in the after period, counted in the
+   estimation sample (after choices 8 to 10 and 13). Controls have no such rule (p. 4 states it for the treatment
+   group only): min_obs_controls = false.
+13 periods (p. 4): before = opened <= T - 12h and resolved < T; after = opened >= T and opened < data_end - 12h. All
+   other incidents are dropped (the 12 hours before T, incidents open across T, the last 12 hours). A control uses the
+   T of the adopter it is matched to. A control matched to two adopters enters once per pair, with each pair's T
+   (control_duplicates = "per_pair"). The adopter's own incidents use its own T. Incidents opened before the data start
+   are dropped.
+14 month after adoption, by the open time (p. 4 "disaggregate the after period by month ... one, two, and three or
+   more months"): month_def = "30d": month 1 = [T, T+30d), month 2 = [T+30d, T+60d), month 3 = T+60d or later.
+   Option "calendar_offset" (calendar months from T).
+15 regression (equation 1): OLS of log(TTR) on a constant, Treat, the three month dummies, Treat x month dummies,
+   weekly fixed effects (calendar week of the open time, Monday start), industry and country fixed effects,
+   high_severity, n_alerts (alerts_form = "level"; option "log"), and the 9 product dummies of Box 1. No organisation
+   fixed effects (p. 5). Alert categories are not in the main model (Table 3 adds them).
+16 standard errors clustered by organisation (cluster = "org"), with the CR1 factor G/(G-1) x (N-1)/(N-K); two-sided p
+   from t with G - 1 degrees of freedom (p_dist = "t_G-1"). Footnote 1 says clustered, not at which level; the
+   arithmetic above fits organisation clusters and t(176) and does not fit pair clusters or the normal. Options:
+   cluster "pair", "none" (heteroskedasticity-robust HC1); p_dist "normal".
+17 reported quantity: 1 - exp(beta_t) for t = 1, 2, 3, beside beta_t, its S.E. and p (section 2.1, appendix A). The
+   main number is t = 3.
+
+TESTS (test/test_all.py; made-up files from test/make_fake.py, with a truth file of the sample labels and planted
+coefficients; no printed number of the paper anywhere in the generator or the made-up files)
+ T1 our OLS slopes and clustered S.E. against statsmodels on the same design (largest gap < 1e-8).
+ T2 sample: incidents kept, their period and month labels, against the generator's truth labels (no row differs);
+    counts of adopters and controls kept.
+ T3 matching: on a small hand case, the matched control of each adopter is the expected one (with replacement, ties
+    to the lowest id); on the made-up files, each matched control is the nearest non-adopter by a separate brute-force
+    recomputation.
+ T4 recovery on a large made-up file with planted beta (month 1 0, month 2 -0.20, month 3 -0.60): each estimate within
+    4 S.E. of the planted value and the reported 1 - exp(beta3) within 0.03 of 1 - exp(-0.60).
+ T5 the reported reduction equals 1 - exp(beta3) of the coefficient table; a hand value: beta -0.5 gives 0.393469.
+PLANTED ERRORS THAT MUST FAIL (test/planted.py; each one a text change in a copy of the code)
+ P1 wrong filter: maximum TTR of 12 days instead of 12 hours.
+ P2 wrong filter: the before period keeps the 12 hours before adoption.
+ P3 wrong filter: usage threshold on the wrong side (adopters with fewer than 200 executions kept).
+ P4 wrong match key: control incidents take the adoption time through the control's own id (or the wrong pair).
+ P5 matching without replacement.
+ P6 wrong transformation of the coefficient: -beta3 reported instead of 1 - exp(beta3).
+ P7 wrong month: beta1 reported as the main number.
+ P8 outcome in levels instead of logs.
+ P9 standard errors clustered by incident (none) instead of by organisation.
+
+ADDED Tue Dec 29 05:35:18 PST 2026 (forgotten in the note above; seen before it: only that the logit does not converge on the first made-up
+file, because two made-up countries have no adopter. No estimate, match or result had been seen.)
+18 ps_separation = "drop_perfect": a dummy of the logit (industry, country, or a level of the two named variables)
+   whose organisations are all adopters or all non-adopters predicts the outcome perfectly; the dummy and those
+   organisations leave the logit and cannot be matched (the behaviour of Stata's logit, the usual tool of such
+   papers; the paper names no software). Repeated until no such dummy is left. Options: "stop" (end the run),
+   "ridge" (keep all, small L2 penalty ps_ridge). With an unpenalised logit such organisations get a probability
+   near 0 or 1 anyway, so the matches of the other adopters do not change.

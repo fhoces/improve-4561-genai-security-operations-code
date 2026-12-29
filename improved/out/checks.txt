@@ -1,0 +1,23 @@
+passed	T1 slopes against statsmodels (largest gap)	ours=2.17e-12	target=< 1e-8
+passed	T1 clustered S.E. by organisation against statsmodels (largest gap)	ours=2.39e-13	target=< 1e-8
+passed	T1 clusters = distinct organisations in the sample	ours=178	target=178
+passed	T1 p value of month 3, t with G - 1 degrees of freedom	ours=2.161e-13	target=2.161e-13
+passed	T7 beta1 to beta3 against a refit with a design built apart (all named controls)	ours=3.14e-13	target=< 1e-8
+passed	T2 eligible adopters, same set as the generator's labels	ours=96	target=96
+passed	T2 adopter incidents: same incidents, periods and months (rows that differ)	ours=0	target=0
+passed	T2 control incidents with the T of their adopter (rows that differ)	ours=0	target=0
+passed	T2 incidents of adopters come from adopter organisations	ours=subset	target=subset
+passed	T3 hand case, with replacement, ties to the lowest id	ours=[('a1', 'c5'), ('a2', 'c4'), ('a3', 'c9')]	target=[('a1', 'c5'), ('a2', 'c4'), ('a3', 'c9')]
+passed	T3 hand case, without replacement	ours=['c5', 'c9']	target=['c5', 'c9']
+passed	T3 every kept pair: the control is the nearest non-adopter (brute force)	ours=0	target=0
+passed	T3 adoption time of each pair = first use of its adopter	ours=equal	target=equal
+passed	T3 propensity scores against a binomial GLM fit (largest gap)	ours=6.33e-15	target=< 1e-6
+passed	T4 large file, month 1: beta (S.E.) against planted value, |z| < 4	ours=-0.0113 (0.0165), z=-0.68	target=0.0
+passed	T4 large file, month 2: beta (S.E.) against planted value, |z| < 4	ours=-0.1864 (0.0186), z=0.73	target=-0.2
+passed	T4 large file, month 3: beta (S.E.) against planted value, |z| < 4	ours=-0.5543 (0.0233), z=1.96	target=-0.6
+passed	T4 large file: main number 1 - exp(beta3) within 0.03 of the planted one	ours=0.4255	target=0.4512
+passed	T5 reduction(-0.5) = 1 - e^-0.5	ours=0.393469	target=0.393469
+passed	T5 main number = 1 - exp(beta3) of the month 3 row	ours=0.409337	target=0.409337
+passed	T6 p value step on the printed month 3 estimate and S.E., 177 clusters	ours=0.0487	target=0.0487
+passed	T6 p value step on the printed month 1 estimate and S.E.	ours=0.8191	target=0.8191
+22 of 22 checks passed. Made-up data: no number of the paper (T6 uses the printed values of Table 2 only to test the p value step).

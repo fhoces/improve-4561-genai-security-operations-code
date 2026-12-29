@@ -1,0 +1,18 @@
+switch	option	adopters	controls	N	reduction_month3	beta3	se3	p3
+default	frozen settings	96	82	74049	0.4093	-0.5265	0.0663	2.161e-13
+ps_named_vars_entry	drop	96	83	66927	0.4660	-0.6274	0.0595	1.646e-20
+ps_seats_form	log1p	96	83	71159	0.3822	-0.4816	0.0698	8.86e-11
+ps_sample	filtered_adopters	96	75	70955	0.3841	-0.4846	0.0559	3.324e-15
+match_replacement	False	96	96	71113	0.4216	-0.5474	0.0689	1.601e-13
+match_caliper	0.01	93	80	72510	0.4051	-0.5194	0.0676	1.167e-12
+match_scale	logit	96	82	74049	0.4093	-0.5265	0.0663	2.161e-13
+ttr_min_minutes	0	96	82	76800	0.4094	-0.5266	0.0662	2.041e-13
+ttr_max_minutes	2880	97	83	76634	0.4043	-0.5181	0.0685	2.015e-12
+min_obs_controls	True	96	82	71422	0.4279	-0.5585	0.0647	3.933e-15
+control_duplicates	once	96	82	66493	0.4302	-0.5624	0.0708	2.156e-13
+month_def	calendar_offset	96	82	74049	0.4092	-0.5263	0.0669	3.423e-13
+alerts_form	log	96	82	74049	0.4092	-0.5262	0.0662	2.169e-13
+cluster	pair	96	82	74049	0.4093	-0.5265	0.0622	3.133e-13
+cluster	none	96	82	74049	0.4093	-0.5265	0.0194	1.952e-161
+p_dist	normal	96	82	74049	0.4093	-0.5265	0.0663	1.92e-15
+ps_separation	ridge	96	81	71402	0.4021	-0.5144	0.0615	1.825e-14

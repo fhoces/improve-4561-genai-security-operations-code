@@ -1,0 +1,3 @@
+file	public address	date	sha256
+orgs.csv (one row per organisation: segment, strategic category, industry, country, seats per security product, first Copilot use, Copilot executions)	none: internal Microsoft product data (Microsoft Defender XDR and Security Copilot usage); not published	not obtained (2026-12-29)	none
+incidents.csv (one row per security incident, 3 March to 30 August 2024: opened by an analyst, resolved, high severity, number of alerts, product that triggered alerts)	none: internal Microsoft Defender XDR metadata; not published	not obtained (2026-12-29)	none

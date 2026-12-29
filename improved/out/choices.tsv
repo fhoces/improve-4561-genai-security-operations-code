@@ -1,0 +1,33 @@
+switch	option chosen	other options	place in the paper	why
+data_start, data_end	2024-03-03 00:00 to 2024-08-30 00:00 UTC, end exclusive	-	section 2, "the 180 days beginning March 3, 2024 and ending August 30, 2024"	March 3 plus 180 days is August 30
+adopter_rule	Copilot executions > 0	-	section 2, "Organizations that have consumed Copilot resources are considered treated"	literal
+adoption time	first Copilot use	a date (the 12-hour rules then run from midnight of that date); added by the second check	section 2, "the date the organization first consumed Copilot resources"	the paper says "date"; a timestamp is used, as the 12-hour rules need one
+ps_named_vars_entry	categorical (one dummy per level)	drop; numeric	section 2.1 names "organization segment" and "strategic category" only	usual entry of a named category; the two variables are inputs the paper does not define
+ps_seats_form	level	log1p	section 2 "the number of licenses"; 2.1 "available seats per Microsoft security product"	no transformation stated
+ps_seats_blank_as_zero	true	false (stop)	not stated	a product not licensed has no seats
+ps_separation	drop_perfect (Stata logit rule)	stop; ridge	not stated (no software named)	added after the frozen note, before any estimate; see log/frozen.txt point 18
+ps_ridge	0	small L2 penalty	section 2.1 "binary logistic regression"	plain logit
+ps_sample	all_adopters (logit and match before the treatment-group filters)	filtered_adopters	section 2.1, order of the two steps	paper describes matching first, filters in the second step
+match_replacement	true	false	section 2.1, "two adopters matched to the same non-adopter"	implied by the text
+match_caliper	none	a number	section 2.1, "the closest estimated probability"	no caliper named
+match_scale	probability	logit	section 2.1, "closest estimated probability of adoption"	literal
+ties	lowest org_id	-	not stated	any fixed rule
+ttr	resolved - opened by analyst, minutes	-	section 2	literal; unresolved incidents dropped
+ttr_max_minutes	720 (kept if <= 720)	any	section 2.1, "resolved within 12 hours after opening"	literal
+ttr_min_minutes	1 (kept if >= 1 minute)	any; 0 keeps every positive time	Table 3, "Remove incident minimum time" (value never stated)	smallest round value in the paper's unit; least supported choice, can decide the number
+usage_threshold	200 executions over the window	any	section 2.1, "at least 200 Copilot executions"	literal
+min_obs	15 incidents before and 15 after, counted in the estimation sample	any	section 2.1, "at least 15 observations in the periods before and after treatment"	literal
+min_obs_controls	false	true	section 2.1 states it for the treatment group only	literal
+periods	before: opened <= T - 12h and resolved < T; after: T <= opened < end - 12h; others dropped	-	section 2.1, "The before period includes ..."	literal
+control periods	the T of the matched adopter	-	section 2.1, "determined by the before and after periods of their treatment group counterparts"	literal
+control_duplicates	per_pair (a control matched twice enters once per pair)	once	not stated	follows from matching with replacement and pair-specific periods
+month_def	30-day blocks from T by open time; month 3 = day 60 or later	calendar_offset	section 2.1, "one, two, and three or more months after adoption"	30 days is the plain reading of a month
+outcome	log of time to resolve	level	section 2.1, equation 1	literal
+regressors	Treat, month dummies, Treat x month, weekly fixed effects (calendar week, Monday start), industry and country fixed effects, high severity, number of alerts, 9 product dummies; no organisation fixed effects	-	section 2.1, equation 1 and "weekly fixed effects, organization industry and country, and the incident metadata given in Box 1"	literal
+alerts_form	level	log	Box 1, "The number of alerts"	no transformation stated
+cluster	organisation, factor G/(G-1) x (N-1)/(N-K)	pair; none	Table 2 "S.E. (clustered)", footnote 1; level not stated	the printed S.E. and p values of Table 2 fit 177 organisation clusters (t with 176 degrees of freedom gives .0487 and .8191 exactly); read from the printed p values (second check: any t with 168 to 178 degrees of freedom gives .0487, so the fit is to about 177 clusters, not to organisations as such); changes S.E. and p only, never the estimate
+p_dist	t with G - 1 degrees of freedom	normal	not stated	same arithmetic on Table 2; the normal gives .0471
+reported quantity	1 - exp(beta3)	-	section 2.1 and appendix A; Table 2 third row (labelled beta1 by a typo)	literal
+ps industry and country	one dummy per level (first dropped)	-	section 2.1, "industry, country" in the logit	usual entry of a category; added by the second check
+reported S.E.	S.E. of beta_t (not of 1 - exp(beta_t))	delta-method S.E. of 1 - exp(beta_t)	Table 2, "S.E. (clustered)" beside 1 - e^beta	the printed p values fit the S.E. on the beta scale (.0487); on the 1 - e^beta scale they would be about .10; added by the second check
+p value of month 2 (side number)	none; Table 2 month 2 (.1293) read as a typo	Figure 2, 11.45 percent	Table 2 and Figure 2	.1293 with S.E. .1427 gives p .333, not the printed .3956; 11.45 percent gives .3953; added by the second check

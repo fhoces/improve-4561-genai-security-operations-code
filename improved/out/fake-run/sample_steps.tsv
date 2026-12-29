@@ -1,0 +1,18 @@
+step	count
+incidents in file	561410
+dropped: unresolved (blank resolved time)	33515
+dropped: opened outside the data window	5239
+dropped: time to resolve outside [1, 720] minutes	85500
+dropped: time to resolve of zero (no log)	0
+organisations in file	1330
+adopters (consumed Copilot)	130
+adopters with at least 200 executions	117
+adopters with at least 15 incidents before and after	96
+organisations left out of the logit (perfect prediction)	0
+  of them adopters	0
+adopters matched (all adopters in the logit)	130
+pairs kept (eligible adopters)	96
+distinct controls in kept pairs	82
+incidents in the estimation sample	74049
+  of adopters	37861
+  of controls	36188

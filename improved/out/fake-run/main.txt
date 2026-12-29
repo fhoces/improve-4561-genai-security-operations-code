@@ -1,0 +1,8 @@
+inputs: fake
+main number, 1 - exp(beta3): 0.4093
+beta3 = -0.5265, S.E. 0.0663, p = 0.0000 (t_G-1, clusters: org, G = 178)
+N = 74049, K = 83
+month 1: 1 - exp(beta) = -0.0444, beta 0.0434, S.E. 0.0383, p 0.2584
+month 2: 1 - exp(beta) = 0.1194, beta -0.1271, S.E. 0.0427, p 0.0033
+month 3: 1 - exp(beta) = 0.4093, beta -0.5265, S.E. 0.0663, p 0.0000
+Our code, never run on the authors' data.
