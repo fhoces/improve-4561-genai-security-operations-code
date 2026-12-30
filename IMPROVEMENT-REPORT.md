@@ -5,8 +5,8 @@
 | Study | Generative AI and Security Operations Center Productivity: Evidence from Live Operations |
 | Authors | James Bono, Justin Grana and Alec Xu (Microsoft Corporation), 2024 |
 | Version used | arXiv 2411.03116, version 2 of 13 November 2024, https://arxiv.org/abs/2411.03116 |
-| Census score before | 3 of 7: method described in detail (the sample, the matching, the regression and the exclusions are stated); no code or data published |
-| Census score after | 4 of 7 (proposed): code of the whole chain, written from the paper and tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (the sample, the matching, the regression and the exclusions are stated); no code or data published |
+| Census score after | 3 of 6 (proposed): code of the whole chain, written from the paper and tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.94 dollars at API list prices: 3.10 for the searches, the code and its checks and 2.84 for the second check and this repository |
